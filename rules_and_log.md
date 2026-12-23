@@ -157,7 +157,7 @@ If 1 and 2 both fail, the idea is dropped and said so.
 
 **Correction:** the note on the egg idea says "the three lowest genera of 305". Gyalopion (0.49) lies between Brachyurophis and Cemophora, so it was three of the four lowest. The test and its result do not change.
 
-## Separate check of the scarlet snake, 23 December, 10:13
+## Separate check of the scarlet snake, 23 December, 10:09
 Own code from the raw sightings (F:\MoonLife\referee2), my number not told: 0.57 (0.44-0.73), 143 lit, 423 dark; 0 of 600 made-up cycles as low; same phase, Moon up against down 0.55; daytime sightings 1.04; dose rises and then levels off. **Weak points found:** people who log Cemophora also log fewer other snakes under a bright Moon (0.81), so each person against themself gives 0.64 to 0.75 and about half of those ranges cross 1; photos outside Florida 0.86 (0.49-1.52).
-**My own repeat, 10:15:** photos Florida 0.50 (0.39-0.63), outside 0.82 (0.50-1.25, 33 lit, 64 dark); person and month 0.67 (0.44-0.92). Museum days: Florida 0.77 (0.61-0.96), eight other states 0.73 (0.60-0.88, p 0.001).
+**My own repeat, 10:10:** photos Florida 0.50 (0.39-0.63), outside 0.82 (0.50-1.25, 33 lit, 64 dark); person and month 0.67 (0.44-0.92). Museum days: Florida 0.77 (0.61-0.96), eight other states 0.73 (0.60-0.88, p 0.001).
 **Decision:** the effect stands, in and outside Florida on the museum side; the size is a quarter to a third, not half. Page, paper and app corrected.
