@@ -1,0 +1,17 @@
+"""Chart: moonlit against dark evenings, per group and per month. usage: moonfig3.py OUT.png  (also writes groups.json)"""
+import sys,json; src=open('dose2.py',encoding='utf8').read(); src=src[:src.index('B=[-1')]; exec(src)
+import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+def ratio(L,A,months=None):
+    ge.A=A; ge.ST=list(A); ge.C=C; R=np.concatenate([ge.rows(t) for t in L]); o,x,p,e,m,lit=R.T; k=np.ones(len(o),bool) if months is None else np.isin([dt.date.fromordinal(int(q)).month for q in o],months)
+    ev=(e>10)&(lit>.5)&k; dk=(e<0)&k; cy=np.floor((o+.458-gt.EPO)/gt.LM).astype(int); u,iv=np.unique(cy,return_inverse=True); W=np.random.default_rng(3).multinomial(len(u),np.ones(len(u))/len(u),1000); X=[np.bincount(iv,q*j,len(u)) for q,j in ((x,ev),(p,ev),(x,dk),(p,dk))]; z=(W@X[0])/(W@X[1])/((W@X[2])/(W@X[3])); return [float(X[0].sum()/X[1].sum()/(X[2].sum()/X[3].sum())),*map(float,np.nanpercentile(z,[2.5,97.5])),int(x[k].sum())]
+T=[('Leaf-nosed snakes',['Phyllorhynchus'],sn,1),('Glossy snake',['Arizona elegans'],sn,1),('Nightsnakes',['Hypsiglena'],sn,1),('Long-nosed snake',['Rhinocheilus lecontei'],sn,1),('Lyre snakes',['Trimorphodon'],sn,1),('Shovel-nosed snakes',['SHOVEL'],sn,1),('Three spadefoots',G['spadefoots'][0],frog,2),('Threadsnakes',['Leptotyphlopidae'],sn,0),('Four day snakes',G['day snakes'][0],sn,0),('Seven other toads, frogs',G['other toads and frogs'][0],frog,0),('Three rattlesnakes',['Crotalus atrox','Crotalus scutulatus','Crotalus cerastes'],sn,0)]
+V=[(n,ratio(L,A),c) for n,L,A,c in T]; S=G['all six night snakes'][0]; M=[(n,ratio(S,sn,m)) for n,m in (('Mar',[3]),('Apr',[4]),('May',[5]),('Jun',[6]),('Jul',[7]),('Aug',[8]),('Sep',[9]),('Oct to\nFeb',[10,11,12,1,2]))]; json.dump(dict(groups=V,months=M),open('groups.json','w'),indent=1)
+for n,v,c in V: print('%-26s %.2f (%.2f to %.2f) %d'%(n,*v))
+T1,T2='#191919','#666666'; plt.rcParams.update({'font.family':'Segoe UI','font.size':11.5,'text.color':T1,'axes.edgecolor':'#cccccc','xtick.color':T2,'ytick.color':T1}); col={1:'#257de0',2:'#8fbcf0',0:'#a8a8a8'}
+fig,(a,b)=plt.subplots(1,2,figsize=(11.5,5.2),gridspec_kw=dict(width_ratios=[1.15,1]))
+for i,(n,v,c) in enumerate(V): y=len(V)-i; a.plot(v[1:3],[y,y],color=col[c],lw=3,solid_capstyle='round'); a.plot(v[0],y,'o',ms=9,color=col[c],mec='w',mew=1.5); a.text(1.24,y,'%.2f'%v[0],va='center',ha='right',color=T1)
+a.axvline(1,color='#999999',lw=1,zorder=0); a.set_yticks(range(len(V),0,-1),[v[0] for v in V]); a.set_xlim(.33,1.25); a.set_xticks([.4,.6,.8,1],['60% fewer','40% fewer','20% fewer','no change']); a.set_title('Finds on moonlit evenings, against dark ones',loc='left',fontsize=13)
+for i,(n,v) in enumerate(M): b.plot([i,i],v[1:3],color='#257de0',lw=3,solid_capstyle='round'); b.plot(i,v[0],'o',ms=9,color='#257de0',mec='w',mew=1.5)
+b.axhline(1,color='#999999',lw=1,zorder=0); b.set_xticks(range(len(M)),[m[0] for m in M]); b.set_ylim(.4,1.7); b.set_yticks([.5,.75,1,1.25,1.5],['half','25% fewer','no change','25% more','50% more']); b.tick_params(axis='y',labelcolor=T2); b.set_title('The six night snakes, month by month',loc='left',fontsize=13)
+for q in (a,b): q.tick_params(length=0); [q.spines[s].set_visible(False) for s in ('top','right','left')]
+a.grid(axis='x',color='#eeeeee'); b.grid(axis='y',color='#eeeeee'); a.set_axisbelow(True); b.set_axisbelow(True); plt.tight_layout(w_pad=3); plt.savefig(sys.argv[1],dpi=130,facecolor='w')
