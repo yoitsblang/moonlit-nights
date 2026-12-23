@@ -1,0 +1,12 @@
+from r_core import *
+e=classify(d)
+print('Cem dark-sky records',(cem&dk).sum(),'bright',(cem&dk&(e==1)).sum(),'no moon',(cem&dk&(e==-1)).sum(),'between',(cem&dk&(e==0)).sum(),'| others',(oth&dk&(e==1)).sum(),(oth&dk&(e==-1)).sum(),'lunations w. Cem',d.li[cem&dk].nunique())
+print('snake genera incl.',sorted(d.genus[d.snake].dropna().unique()))
+run('MAIN all squamates',cem&dk,oth&dk,e)
+run('snakes only',cem&dk,snk&dk,e)
+run('lizards only',cem&dk,oth&~snk&dk,e)
+run('year +-2',cem&dk,oth&dk,e,yy=2)
+run('snakes year +-2',cem&dk,snk&dk,e,yy=2)
+run('same lunar month only',cem&dk,oth&dk,e,samemon=True)
+run('snakes, same lunar month only',cem&dk,snk&dk,e,samemon=True)
+run('tight: 75km 10d 0.5h',cem&dk,oth&dk,e,km=75,dd=10,hh=0.5)

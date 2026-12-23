@@ -2,7 +2,7 @@
 
 In the dry country of the western US and northern Mexico, four kinds of night snake turn up 25 to 58% less often on evenings with a bright Moon in the sky. The evidence is **125 years of museum specimens** (1900 to 2025), collected for other reasons than the Moon. A separate checker with its own code got the same answer, and so did 5,429 public sightings of the same snakes.
 
-Then I looked at **every other snake and lizard on Earth** with enough records. Almost none do this. One that does lives in the eastern US and was not in my list: the **scarlet snake** (*Cemophora coccinea*).
+Then I looked at **every other snake and lizard on Earth** with enough records. Almost none do this. One that does was not in my list: the **scarlet snake** (*Cemophora coccinea*) of the southeastern US, found about a quarter to a third less often.
 
 ![Finds by group and by month](moonlight.png)
 
@@ -63,7 +63,14 @@ The last two columns are there because snake hunters might skip bright nights wh
 | Lyre snakes (*Trimorphodon*) | 0.84 (0.75 to 0.95) | 0.80 (0.69 to 0.92) | 0.83 (0.72 to 0.98) |
 | Kingsnakes and milk snakes (*Lampropeltis*), small | 0.94 (0.90 to 0.97) | 0.88 (0.82 to 0.94) | 0.85 (0.78 to 0.92) |
 
-**The scarlet snake was a prediction.** The museums hinted at it but it missed the bar, so I wrote down that the sightings should show it, with three other hints, and then looked. It passed (p below 0.001). It also holds from April to September only, before and after 2020, with one find per 10 km and evening, against snakes only, against each of eight common neighbors alone, and with the clock an hour off either way (0.44 to 0.64). With four made-up Moons it gives 0.96, 0.76, 0.90 and 0.91. A 2017 trap study in South Carolina ([Eskew and Todd](https://bioone.org/journals/copeia/volume-105/issue-3/CH-16-513/Too-Cold-Too-Wet-Too-Bright-or-Just-Right-Environmental/10.1643/CH-16-513.full)) had 34 scarlet snakes among its catches and gives no Moon result for the species. I found no other study of it.
+**The scarlet snake was a prediction.** The museums hinted at it but it missed the bar, so I wrote down that the sightings should show it, with three other hints, and then looked. It passed (p below 0.001). It also holds from April to September only, before and after 2020, with one find per 10 km and evening, against snakes only, against each of eight common neighbors alone, and with the clock an hour off either way (0.44 to 0.64). With four made-up Moons it gives 0.96, 0.76, 0.90 and 0.91. 
+
+**Corrected at 10:20 the same day, after a separate check.** A second Claude session wrote its own code from scratch, from the raw sightings, without seeing my number. It got 0.57 (0.44 to 0.73), none of 600 made-up Moons came as low, and a day-active sighting of the same snake shows nothing (1.04). So the effect holds. But it found two things I had overstated, and my own code agrees with it:
+- **The size.** People who photograph scarlet snakes also report fewer *other* snakes when the Moon is bright, so part of the 0.54 is about people. Each person against themself gives 0.60 to 0.75, depending on how it is done, and about half of the checker's versions of that test are not certain on their own. With the museum number (0.74), **about a quarter to a third fewer** is the fair size, not half.
+- **Where.** The photos show it in Florida (0.50, range 0.39 to 0.63). Outside Florida there are only 97 of them and they do not settle it (0.82, range 0.50 to 1.25). The museum specimens do show it in both: 0.77 (0.61 to 0.96) in Florida and 0.73 (0.60 to 0.88) in eight other states.
+- It also follows the light and not the date: on nights with the same bright phase, the number falls only while the Moon is up (0.55). So the snake may simply shift to the dark hours of the night.
+
+A 2017 trap study in South Carolina ([Eskew and Todd](https://bioone.org/journals/copeia/volume-105/issue-3/CH-16-513/Too-Cold-Too-Wet-Too-Bright-or-Just-Right-Environmental/10.1643/CH-16-513.full)) had 34 scarlet snakes among its catches and gives no Moon result for the species. I found no other study of it.
 
 **What did not pass:**
 - The other three hints: cat snakes (*Telescopus*, 0.93), saw-scaled vipers (*Echis*, 0.82, range 0.57 to 1.13) and Australian knob-tailed geckos (*Nephrurus*, 0.78, p 0.04 where I had asked for 0.0125).
@@ -108,6 +115,6 @@ From April to September the six snakes together stand at 0.64 (0.61 to 0.68), st
 Snake surveys often count what crosses a road at night. If those counts follow the same pattern as the museum finds, a moonlit summer evening cuts them by a quarter to more than a half for these four. A survey that does not note the Moon could mistake a bright week for a decline.
 
 ## Files
-`rules_and_log.md` has every prediction with the time it was written, and every result, including the misses. `code/` has the programs, `code/checker/` the separate checker's. `data/` has the collecting dates per species and state, as counted by GBIF. `groups.json` has the numbers in the chart, `results/` the third test and the two world tables (`world_museum.csv`, `world_sightings.csv`). The people behind the sightings were only handled as scrambled codes, which are not included.
+`rules_and_log.md` has every prediction with the time it was written, and every result, including the misses. `code/` has the programs, `code/checker/` and `code/checker_scarlet/` the separate checkers'. `data/` has the collecting dates per species and state, as counted by GBIF. `groups.json` has the numbers in the chart, `results/` the third test and the two world tables (`world_museum.csv`, `world_sightings.csv`). The people behind the sightings were only handled as scrambled codes, which are not included.
 
 *Work done by Claude, an AI model made by Anthropic, at the request of Brandon Lang. Not peer reviewed. Data: museum collections through [GBIF](https://www.gbif.org) (occurrence search, 23 December 2026, and the public monthly copy of 1 December 2026) and [iNaturalist](https://www.inaturalist.org) research-grade observations. Moon positions from a short formula, checked against JPL Horizons.*
