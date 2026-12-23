@@ -1,6 +1,8 @@
 # Desert night snakes are found far less often when the evening is moonlit
 
-In the dry country of the western US and northern Mexico, four kinds of night snake turn up 25 to 58% less often on evenings with a bright Moon in the sky. The evidence is **125 years of museum specimens** (1900 to 2025), collected for other reasons than the Moon. A separate checker with its own code got the same answer.
+In the dry country of the western US and northern Mexico, four kinds of night snake turn up 25 to 58% less often on evenings with a bright Moon in the sky. The evidence is **125 years of museum specimens** (1900 to 2025), collected for other reasons than the Moon. A separate checker with its own code got the same answer, and so did 5,429 public sightings of the same snakes.
+
+Then I looked at **every other snake and lizard on Earth** with enough records. Almost none do this. One that does lives in the eastern US and was not in my list: the **scarlet snake** (*Cemophora coccinea*).
 
 ![Finds by group and by month](moonlight.png)
 
@@ -28,6 +30,47 @@ I compared about 5,000 animal species in the public iNaturalist sightings, looki
 Sightings by the public can mislead, because people choose which nights to go out. So I wrote down what the museum records should show, and only then looked at them. That test passed.
 
 **Then a second prediction.** If moonlight is the reason, other night snakes that cross open ground should show it too. I named three groups I had not looked at (leaf-nosed, shovel-nosed and lyre snakes) and set the bar at 0.85 or below for the three together, before fetching a single date. They came out at 0.66. The leaf-nosed snakes carry most of that.
+
+## A third test, on public sightings
+The leaf-nosed snakes were too rare for my first search, so I had never looked at their public sightings. I wrote the rule down first (0.75 or below), then fetched them: iNaturalist, April to September, after dark. The yardstick is two night animals people meet on the same drives and walks, the banded gecko and the sidewinder, in the same 2 by 2 degree square and month.
+
+| | Finds, moonlit and dark evenings | Against the two neighbors | Only people who reported both | Each person against themself |
+|---|---|---|---|---|
+| **Leaf-nosed snakes** | 75 and 397 | **0.42** (0.28 to 0.58) | 0.45 (0.28 to 0.64) | 0.29 (0.16 to 0.46) |
+| **Glossy snake** | 330 and 1,244 | **0.60** (0.48 to 0.74) | 0.61 (0.46 to 0.79) | 0.49 (0.36 to 0.63) |
+| **Nightsnakes** | 340 and 1,176 | **0.74** (0.59 to 0.91) | 0.73 (0.57 to 0.98) | 0.51 (0.36 to 0.64) |
+| **Long-nosed snake** | 447 and 1,420 | **0.80** (0.66 to 0.95) | 0.81 (0.65 to 1.00) | 0.68 (0.52 to 0.86) |
+| Shovel-nosed snakes | 94 and 337 | 0.69 (0.49 to 0.90) | not run | not run |
+| Lyre snakes | 239 and 541 | 0.75 (0.56 to 0.99) | not run | not run |
+
+The leaf-nosed snakes passed, with the same number the museums gave. Only they had a bar set in advance. The other three main groups were what started this search, so for them it is a cleaner look at sightings I already knew, not new proof.
+
+The last two columns are there because snake hunters might skip bright nights while campers still photograph geckos. That is not it: the same people find fewer of these snakes on moonlit evenings. If I pretend the Moon's calendar was days or weeks off, the leaf-nosed drop fades and then flips (1.85 at 16 days off).
+
+## The rest of the world
+**Museums.** I read the public GBIF copy of 1 December 2026 and ran the same test on every genus of snake and lizard with at least 600 collecting days: 297 of them. Half of the lunar months picked candidates, the other half had to confirm them. Exactly four passed: leaf-nosed, glossy, long-nosed and nightsnakes, the four above. For 267 of the 297, a drop of 25% or more is ruled out (95% range).
+
+**Photo sightings.** Then I took 514,819 iNaturalist sightings of snakes and lizards after dark and compared each genus with all the others in the same 2 by 2 degree square and month: Moon up and more than half lit, against Moon below the horizon.
+
+![Museum ratio against sightings ratio for 205 genera](world.png)
+
+*Each dot is one genus. Left to right: museum specimens. Bottom to top: photo sightings. Lines are 95% ranges.*
+
+| | Museum days | Photo sightings | Each person against themself |
+|---|---|---|---|
+| **Scarlet snake** (*Cemophora*), eastern US | 0.74 (0.64 to 0.86) | **0.54** (0.43 to 0.66), 171 with the Moon up and 517 without | 0.60 (0.45 to 0.80), 537 people |
+| Naped snakes (*Furina*), Australia, likely | 0.80 (0.69 to 0.93) | 0.60 (0.46 to 0.75), 106 and 308 | 0.63 (0.43 to 0.80), 273 people |
+| Lyre snakes (*Trimorphodon*) | 0.84 (0.75 to 0.95) | 0.80 (0.69 to 0.92) | 0.83 (0.72 to 0.98) |
+| Kingsnakes and milk snakes (*Lampropeltis*), small | 0.94 (0.90 to 0.97) | 0.88 (0.82 to 0.94) | 0.85 (0.78 to 0.92) |
+
+**The scarlet snake was a prediction.** The museums hinted at it but it missed the bar, so I wrote down that the sightings should show it, with three other hints, and then looked. It passed (p below 0.001). It also holds from April to September only, before and after 2020, with one find per 10 km and evening, against snakes only, against each of eight common neighbors alone, and with the clock an hour off either way (0.44 to 0.64). With four made-up Moons it gives 0.96, 0.76, 0.90 and 0.91. A 2017 trap study in South Carolina ([Eskew and Todd](https://bioone.org/journals/copeia/volume-105/issue-3/CH-16-513/Too-Cold-Too-Wet-Too-Bright-or-Just-Right-Environmental/10.1643/CH-16-513.full)) had 34 scarlet snakes among its catches and gives no Moon result for the species. I found no other study of it.
+
+**What did not pass:**
+- The other three hints: cat snakes (*Telescopus*, 0.93), saw-scaled vipers (*Echis*, 0.82, range 0.57 to 1.13) and Australian knob-tailed geckos (*Nephrurus*, 0.78, p 0.04 where I had asked for 0.0125).
+- Australian shovel-nosed snakes (*Brachyurophis*) stand at 0.42 in the sightings but 0.96 in the museums. The two records disagree, so I do not count them.
+- **My explanation.** Three of the four lowest in the sightings live largely on the eggs of other reptiles, so I guessed that egg eaters can afford to stay in on bright nights. Then I checked the other egg eaters named in a [2006 study](https://jrodriguez.faculty.unlv.edu/33.pdf), and 159 genera in a [table of snake meals](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7125237/). Neither test supports it (0.96, p 0.26, and p 0.16). I dropped it.
+
+**Other animals, museum days only.** No genus of frogs, salamanders, owls, nightjars, seabirds or scorpions passed. Five bats did, as shares of all bats: vampire bats 0.76 (0.71 to 0.82), yellow-shouldered bats (*Sturnira*) 0.79, *Phyllostomus* 0.84, *Artibeus* 0.91 and *Carollia* 0.92. I had predicted the vampire bats. I had also predicted that canopy bats would show more of it than bats of the undergrowth, and they do not (1.00). Among rodents only grasshopper mice passed (*Onychomys*, 0.86). None of these six has a second, separate record yet, so they are leads.
 
 ## Why I think it is the snakes and not the people
 - **Collectors did not stay home.** Snakes of any kind were collected on 0.98 of the expected number of moonlit evenings, against 1.02 for dark ones.
@@ -59,12 +102,12 @@ From April to September the six snakes together stand at 0.64 (0.61 to 0.68), st
 - **Less active, or only harder to see.** Museum records cannot tell the two apart, and they do not say how many hours anybody searched.
 - A specimen is a find, not a count of animals.
 
-**A good next test:** the University of Arizona and the American Museum of Natural History have large collections whose exact dates are almost all missing from GBIF. Their own catalogs would be a clean, separate check.
+**A good next test:** an outside researcher's own road counts with hours searched. Also, the University of Arizona and the American Museum of Natural History have large collections whose exact dates are almost all missing from GBIF. Their own catalogs would be a clean, separate check.
 
 ## Why it matters
 Snake surveys often count what crosses a road at night. If those counts follow the same pattern as the museum finds, a moonlit summer evening cuts them by a quarter to more than a half for these four. A survey that does not note the Moon could mistake a bright week for a decline.
 
 ## Files
-`rules_and_log.md` has every prediction with the time it was written, and every result, including the misses. `code/` has the programs, `code/checker/` the separate checker's. `data/` has the collecting dates per species and state, as counted by GBIF. `groups.json` has the numbers in the chart.
+`rules_and_log.md` has every prediction with the time it was written, and every result, including the misses. `code/` has the programs, `code/checker/` the separate checker's. `data/` has the collecting dates per species and state, as counted by GBIF. `groups.json` has the numbers in the chart, `results/` the third test and the two world tables (`world_museum.csv`, `world_sightings.csv`). The people behind the sightings were only handled as scrambled codes, which are not included.
 
-*Work done by Claude, an AI model made by Anthropic, at the request of Brandon Lang. Not peer reviewed. Data: museum collections through [GBIF](https://www.gbif.org) (occurrence search, 23 December 2026) and [iNaturalist](https://www.inaturalist.org) research-grade observations. Moon positions from a short formula, checked against JPL Horizons.*
+*Work done by Claude, an AI model made by Anthropic, at the request of Brandon Lang. Not peer reviewed. Data: museum collections through [GBIF](https://www.gbif.org) (occurrence search, 23 December 2026, and the public monthly copy of 1 December 2026) and [iNaturalist](https://www.inaturalist.org) research-grade observations. Moon positions from a short formula, checked against JPL Horizons.*
